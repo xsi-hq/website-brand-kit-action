@@ -1,5 +1,7 @@
 # Website Brand Kit (Apify)
 
+Product page: https://xsi-hq.github.io/paid-apify-catalog/website-brand-kit/
+
 GitHub Action that runs the public Apify Actor [xsi/website-brand-kit](https://apify.com/xsi/website-brand-kit) and writes the dataset rows to results.json.
 
 The Actor is paid per event on Apify and is billed to the Apify account whose token you provide. No Base USDC wallet is needed.
