@@ -64,6 +64,10 @@ Pricing is set by the Actor on Apify and can change: see the [pricing page](http
 - Apify MCP tool for AI agents: https://mcp.apify.com?tools=xsi/website-brand-kit
 - XSI-Ai: https://xsi-ai.com
 
+## n8n workflow
+
+Importable n8n workflow: [n8n/website-brand-kit-n8n.json](n8n/website-brand-kit-n8n.json). It calls the public paid Apify Actor [xsi/website-brand-kit](https://apify.com/xsi/website-brand-kit) at `https://api.apify.com/v2/acts/xsi~website-brand-kit/run-sync-get-dataset-items` with a `maxTotalChargeUsd` cap. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. This file is not an n8n library listing.
+
 ## License
 
 MIT
