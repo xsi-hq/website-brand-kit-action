@@ -1,0 +1,60 @@
+name: Website Brand Kit (Apify)
+description: Extract logo, colors, fonts and social profiles with the xsi/website-brand-kit Apify Actor.
+author: xsi
+branding:
+  icon: box
+  color: blue
+inputs:
+  apify-token:
+    description: Apify API token of the account that runs and pays for the Actor (pay per event on Apify).
+    required: true
+  urls:
+    description: Domains or full URLs, one per line. Up to 5000 per run.
+    required: true
+  output-dir:
+    description: Directory where results.json is written.
+    required: false
+    default: 'brand-kit'
+  include-stylesheets:
+    description: If true, read linked CSS files. Schema default is true.
+    required: false
+    default: 'true'
+  download-assets:
+    description: If true, save the best logo and icon in the run key-value store. Schema default is false.
+    required: false
+    default: 'false'
+  max-charge-usd:
+    description: Maximum amount in USD the Actor run may charge to the Apify account, at least 0.01. Sent as maxTotalChargeUsd.
+    required: false
+    default: '1'
+  timeout-seconds:
+    description: Maximum time to wait for the Actor run, from 30 to 3600 seconds.
+    required: false
+    default: '600'
+outputs:
+  row-count:
+    description: Number of dataset rows written to results.json.
+    value: ${{ steps.extract.outputs.row-count }}
+  error-count:
+    description: Number of dataset rows that carry an error.
+    value: ${{ steps.extract.outputs.error-count }}
+  results-json:
+    description: Path of results.json.
+    value: ${{ steps.extract.outputs.results-json }}
+  output-dir:
+    description: Directory containing the result files.
+    value: ${{ steps.extract.outputs.output-dir }}
+runs:
+  using: composite
+  steps:
+    - id: extract
+      shell: bash
+      env:
+        APIFY_TOKEN: ${{ inputs.apify-token }}
+        INPUT_URLS: ${{ inputs.urls }}
+        INPUT_OUTPUT_DIR: ${{ inputs.output-dir }}
+        INPUT_INCLUDE_STYLESHEETS: ${{ inputs.include-stylesheets }}
+        INPUT_DOWNLOAD_ASSETS: ${{ inputs.download-assets }}
+        INPUT_MAX_CHARGE_USD: ${{ inputs.max-charge-usd }}
+        INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout-seconds }}
+      run: node "${{ github.action_path }}/scripts/extract.mjs"

@@ -1,0 +1,19 @@
+name: Run Website Brand Kit
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: result
+        uses: xsi-hq/website-brand-kit-action@v1
+        with:
+          apify-token: ${{ secrets.APIFY_TOKEN }}
+          urls: |
+            stripe.com
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brand-kit
+          path: brand-kit
